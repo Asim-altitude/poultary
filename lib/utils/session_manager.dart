@@ -39,7 +39,53 @@ class SessionManager {
   static final String accessExpired = "accessExpired";
   static final String isSubscribed = "hasSubscription";
   static final String offlineConfirmation = "offlineConfirmation";
+  
+// Add these inside your existing class
+  static String _camKey(int flockId, String field) => 'camera_${flockId}_$field';
 
+  static Future<void> saveCamera({
+    required int flockId,
+    required String url,
+    required String user,
+    required String pass,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_camKey(flockId, 'url'), url);
+    await prefs.setString(_camKey(flockId, 'user'), user);
+    await prefs.setString(_camKey(flockId, 'pass'), pass);
+  }
+
+  /// Returns null if no camera is saved for this flock.
+  static Future<Map<String, String>?> getCamera(int flockId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final url = prefs.getString(_camKey(flockId, 'url'));
+    if (url == null || url.isEmpty) return null;
+    return {
+      'url': url,
+      'user': prefs.getString(_camKey(flockId, 'user')) ?? '',
+      'pass': prefs.getString(_camKey(flockId, 'pass')) ?? '',
+    };
+  }
+
+  static Future<void> deleteCamera(int flockId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_camKey(flockId, 'url'));
+    await prefs.remove(_camKey(flockId, 'user'));
+    await prefs.remove(_camKey(flockId, 'pass'));
+  }
+
+  /// Builds the final stream URL with credentials, e.g.
+  /// rtsp://user:pass@192.168.1.10:554/stream1
+  static String buildStreamUrl(String url, String user, String pass) {
+    if (user.isEmpty) return url;
+    final uri = Uri.parse(url);
+    return uri
+        .replace(
+      userInfo:
+      '${Uri.encodeComponent(user)}:${Uri.encodeComponent(pass)}',
+    )
+        .toString();
+  }
 
   static Future<void> clearPrefs() async {
     final prefs = await SharedPreferences.getInstance();

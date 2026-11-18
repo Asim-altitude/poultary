@@ -74,6 +74,7 @@ class _SingleFlockScreen extends State<SingleFlockScreen> with SingleTickerProvi
       print(ex);
     }
   }
+
   double widthScreen = 0;
   double heightScreen = 0;
   bool ageInWeeks = false;
@@ -388,6 +389,8 @@ class _SingleFlockScreen extends State<SingleFlockScreen> with SingleTickerProvi
 
     setState(() {});
   }
+
+
 
   void addEggColorColumn() async {
     DatabaseHelper.instance.database;
@@ -725,6 +728,8 @@ class _SingleFlockScreen extends State<SingleFlockScreen> with SingleTickerProvi
                                     },
                                   ),
                                 ),
+
+
                                 Card(
                                   elevation: 3,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
