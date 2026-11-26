@@ -1356,18 +1356,29 @@ class _LanguageSetupScreen extends State<LanguageSetupScreen>
     CroppedFile? croppedFile = await ImageCropper()
         .cropImage(
       sourcePath: imageFile!.path,
-      aspectRatioPresets: [
+      /*aspectRatioPresets: [
         CropAspectRatioPreset.square,
-      ],
+      ],*/
       uiSettings: [
         AndroidUiSettings(
-            toolbarTitle: 'Cropper',
-            toolbarColor: Colors.deepOrange,
-            toolbarWidgetColor: Colors.white,
-            initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+          toolbarTitle: 'Crop Image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9,
+          ],
+        ),
         IOSUiSettings(
-          title: 'Cropper',
+          title: 'Crop Image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9,
+          ],
         ),
 
       ],
