@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:poultary/utils/utils.dart';
-import 'package:toggle_switch/toggle_switch.dart';
+import 'package:flutter_toggle_switch/flutter_toggle_switch.dart';
 import 'dart:async';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -270,7 +270,7 @@ class _ProductScreen extends State<ProductScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children:  [
                 SizedBox(height: 16,),
-                ToggleSwitch(
+                FlutterToggle(
                   minWidth: 140.0,
                   initialLabelIndex: _selectedIndex,
                   cornerRadius: 20.0,
@@ -278,15 +278,35 @@ class _ProductScreen extends State<ProductScreen> {
                   inactiveBgColor: Colors.grey,
                   inactiveFgColor: Colors.white,
                   totalSwitches: 2,
-                  labels: ['Poultry'.tr(),"Products".tr()],
-                  icons: [Icons.egg_outlined,MdiIcons.bird, Icons.shopping_cart],
-                  activeBgColors: [[Colors.pink],[Colors.pink],[Utils.getThemeColorBlue()]],
+                  labels: ['Poultry'.tr(), 'Products'.tr()],
+                  icons: [Icons.egg_outlined, Icons.shopping_cart],
+                  activeBgColors: const [
+                    [Colors.pink],
+                    [Colors.pink],
+                  ],
                   onToggle: (index) {
                     setState(() {
                       _selectedIndex = index!;
                     });
                   },
                 ),
+                // ToggleSwitch(
+                //   minWidth: 140.0,
+                //   initialLabelIndex: _selectedIndex,
+                //   cornerRadius: 20.0,
+                //   activeFgColor: Colors.white,
+                //   inactiveBgColor: Colors.grey,
+                //   inactiveFgColor: Colors.white,
+                //   totalSwitches: 2,
+                //   labels: ['Poultry'.tr(),"Products".tr()],
+                //   icons: [Icons.egg_outlined,MdiIcons.bird, Icons.shopping_cart],
+                //   activeBgColors: [[Colors.pink],[Colors.pink],[Utils.getThemeColorBlue()]],
+                //   onToggle: (index) {
+                //     setState(() {
+                //       _selectedIndex = index!;
+                //     });
+                //   },
+                // ),
                 if(_selectedIndex==0)
                   SizedBox(height: 10,),
                 if(_selectedIndex==0)
