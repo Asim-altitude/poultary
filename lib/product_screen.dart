@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:poultary/utils/utils.dart';
 import 'package:flutter_toggle_switch/flutter_toggle_switch.dart';
 import 'dart:async';

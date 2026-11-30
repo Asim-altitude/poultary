@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   path_provider: ^2.0.9
-  material_design_icons_flutter: ^7.0.7296
+  flutter_material_design_icons: ^3.1.0+7447
   intl: ^0.20.3
   url_launcher: ^6.1.5
   shared_preferences: ^2.0.13
