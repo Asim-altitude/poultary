@@ -97,54 +97,60 @@ class EventsDatabaseHelper  {
   static importDataBaseFile (BuildContext context) async {
     File abcd = await _db.dBToCopy();
 
-    bool? clear = await FilePicker.platform.clearTemporaryFiles();
-    print(clear);
-    FilePickerResult? result =
-    await FilePicker.platform.pickFiles(
-
+    // bool? clear = await FilePicker.platform.clearTemporaryFiles();
+    await FilePicker.clearTemporaryFiles();
+    // FilePickerResult? result =
+    // await FilePicker.platform.pickFiles(
+    //
+    // );
+    final result = await FilePicker.pickFiles(
+      // your arguments here
     );
-    String recoveryPath =
-        "${abcd.absolute.path}/assets/events.db";
-    String newPath = "${result?.files.single.path}";
-    if(newPath.contains(".db")){
-      File backupFile = File(newPath);
-      backupFile.copy(recoveryPath);
-      Alert(
-        context: context,
-        type: AlertType.success,
-        title: "RESTORE_SUCCESSFUL".tr(),
-        desc: "RESTORE_SUCCESSFUL_DESC".tr(),
-        buttons: [
-          DialogButton(
-            child: Text(
-              "OK".tr(),
-              style: TextStyle(color: Colors.white, fontSize: 20),
-            ),
-            onPressed: () => Navigator.pop(context),
-            width: 120,
-          )
-        ],
-      ).show();
-    }
-    else{
-      Alert(
-        context: context,
-        type: AlertType.error,
-        title: "BACKUP_FAILED".tr(),
-        desc: "BACKUP_FAILED_DESC1".tr() + "BACKUP_FAILED_DESC2".tr() + "BACKUP_FAILED_DESC3".tr(),
-        buttons: [
-          DialogButton(
-            child: Text(
-              "OK".tr(),
-              style: TextStyle(color: Colors.white, fontSize: 20),
-            ),
-            onPressed: () => Navigator.pop(context),
-            width: 120,
-          )
-        ],
-      ).show();
-    }
 
+    if (result.isNotEmpty) {
+      String recoveryPath =
+          "${abcd.absolute.path}/assets/events.db";
+      String newPath = "${result.single.path}";
+      if (newPath.contains(".db")) {
+        File backupFile = File(newPath);
+        backupFile.copy(recoveryPath);
+        Alert(
+          context: context,
+          type: AlertType.success,
+          title: "RESTORE_SUCCESSFUL".tr(),
+          desc: "RESTORE_SUCCESSFUL_DESC".tr(),
+          buttons: [
+            DialogButton(
+              child: Text(
+                "OK".tr(),
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+              onPressed: () => Navigator.pop(context),
+              width: 120,
+            )
+          ],
+        ).show();
+      }
+      else {
+        Alert(
+          context: context,
+          type: AlertType.error,
+          title: "BACKUP_FAILED".tr(),
+          desc: "BACKUP_FAILED_DESC1".tr() + "BACKUP_FAILED_DESC2".tr() +
+              "BACKUP_FAILED_DESC3".tr(),
+          buttons: [
+            DialogButton(
+              child: Text(
+                "OK".tr(),
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+              onPressed: () => Navigator.pop(context),
+              width: 120,
+            )
+          ],
+        ).show();
+      }
+    }
   }
   Future<File> dBToCopy() async {
     final db = await instance.database;
