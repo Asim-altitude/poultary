@@ -62,8 +62,8 @@ android {
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 37
-        versionCode 68
-        versionName "1.67"
+        versionCode 69
+        versionName "1.68"
         multiDexEnabled true
 
     }

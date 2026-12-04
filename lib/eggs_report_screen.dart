@@ -1,24 +1,17 @@
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:excel/excel.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
 import 'package:poultary/database/databse_helper.dart';
 import 'package:poultary/model/egg_report_item.dart';
 import 'package:poultary/pdf/pdf_screen.dart';
-import 'package:poultary/sticky.dart';
 import 'package:poultary/utils/fb_analytics.dart';
 import 'package:poultary/utils/session_manager.dart';
 import 'package:poultary/utils/utils.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import 'dart:io';
-import 'package:path_provider/path_provider.dart';
 
 import 'model/egg_income.dart';
 import 'model/egg_item.dart';
